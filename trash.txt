@@ -1,0 +1,40 @@
+incidentlab/
+│
+├── incidentlab/                  # core python package
+│   ├── __init__.py
+│   │
+│   ├── env/                      # core environment logic
+│   │   ├── base_env.py           # step(), reset(), state()
+│   │   ├── state.py              # typed state (pydantic models)
+│   │   ├── actions.py            # action definitions
+│   │   ├── simulator.py          # system behavior simulation
+│   │   └── reward.py             # reward function
+│   │
+│   ├── tasks/                    # incident scenarios
+│   │   ├── easy.py               # service crash
+│   │   ├── medium.py             # high cpu / latency
+│   │   └── hard.py               # bad deploy + db issue
+│   │
+│   ├── graders/                  # scoring (0.0 → 1.0)
+│   │   ├── easy_grader.py
+│   │   ├── medium_grader.py
+│   │   └── hard_grader.py
+│   │
+│   ├── agent/                    # baseline agent
+│   │   └── baseline.py
+│   │
+│   └── utils/
+│       └── logger.py             # optional (logs/actions tracking)
+│
+├── scripts/                      # entry scripts (no logic here)
+│   ├── run_env.py                # manual testing
+│   └── run_baseline.py           # reproducible evaluation
+│
+├── configs/
+│   └── scenarios.yaml            # optional: predefined incidents
+│
+├── openenv.yaml                  # REQUIRED spec
+├── requirements.txt
+├── Dockerfile
+├── README.md
+└── app.py                        # Hugging Face Spaces entry (optional)

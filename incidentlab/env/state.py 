@@ -1,0 +1,29 @@
+from pydantic import BaseModel, Field
+from typing import Literal
+
+
+class SystemMetrics(BaseModel):
+    cpu_usage: float = Field(..., ge=0, le=100)
+    memory_usage: float = Field(..., ge=0, le=100)
+    error_rate: float = Field(..., ge=0, le=1)
+    latency_ms: float = Field(..., ge=0)
+
+
+class ServiceStatus(BaseModel):
+    status: Literal["healthy", "degraded", "down"]
+    version: str
+
+
+class IncidentState(BaseModel):
+    service: ServiceStatus
+    metrics: SystemMetrics
+    logs: str
+    last_action: str | None = None
+
+    def is_healthy(self) -> bool:
+        return (
+            self.service.status == "healthy"
+            and self.metrics.error_rate < 0.05
+            and self.metrics.cpu_usage < 70
+            and self.metrics.latency_ms < 200
+        )
